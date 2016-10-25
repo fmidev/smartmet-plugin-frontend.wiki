@@ -16,10 +16,9 @@ server clusters. The Sputnik engine distribute incoming frontend
 connections for execution at the backend and frontend acts as a cache
 for responses.
 
-<br>
-</br>
 
 The figure below shows the architecture of Smartmet server.
+
 ![](images/smartmet_server_schematic_dia.png)
 
 The frontend provides HTTP 1.1 server interface that  supports chunked, gzip
