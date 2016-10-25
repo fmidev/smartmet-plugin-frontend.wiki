@@ -1,3 +1,14 @@
+Table of Contents
+=================
+
+  * [Introduction](#introduction)
+    * [Etags and Product Cache](#etags-and-product-cache)
+    * [Configuration](#configuration)
+      * [Activated filter list](#activated-filter-list)
+      * [Cache for compressed replies](#cache-for-compressed-replies)
+      * [Cache for uncompressed replies](#cache-for-uncompressed-replies)
+      * [Filter definitions](#filter-definitions)
+
 #Introduction
 
 The frontend and the Sputnik form the outwardly visible part of Smartmet
@@ -47,10 +58,15 @@ access to the services:
 
 
 ###Activated filter list
-<pre>>code>filters = ["frontend","timeseries","autocomplete"];
+
+<pre>code>
+filters = ["frontend","timeseries","autocomplete"];
+</code></pre>
 
 ### Cache for compressed replies
-<pre>>code>compressed_cache =
+
+<pre><code>
+compressed_cache =
 {
  memory_bytes     = 53687091200L; # 50GB
  filesystem_bytes = 107374182400L; # 100 GB                          
@@ -59,7 +75,8 @@ access to the services:
 </code></pre>
 
 ### Cache for uncompressed replies
-<pre>>code>uncompressed_cache =
+
+<pre><code>uncompressed_cache =
 {
  memory_bytes = 53687091200L; # 50 GB
  filesystem_bytes        = 107374182400L; # 100 GB
@@ -68,14 +85,14 @@ access to the services:
 </code></pre>
 
 ###Filter definitions
-<pre>>code>
+<pre><code>
 frontend:
 {
         handler         = "/admin";
         ip_filters      = ["*.*.*.*"];
 };
 </code></pre>
-<pre>>code>
+<pre><code>
 timeseries:
 {
         handler         = "/pointforecast";
@@ -83,7 +100,7 @@ timeseries:
 };
 </code></pre>
 
-<pre>>code>
+<pre><code>
 autocomplete:
 {
         handler         = "/autocomplete";
