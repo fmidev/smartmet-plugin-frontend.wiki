@@ -2,12 +2,12 @@ Table of Contents
 =================
 
   * [Introduction](#introduction)
-    * [Etags and Product Cache](#etags-and-product-cache)
-    * [Configuration](#configuration)
-      * [Activated filter list](#activated-filter-list)
-      * [Cache for compressed replies](#cache-for-compressed-replies)
-      * [Cache for uncompressed replies](#cache-for-uncompressed-replies)
-      * [Filter definitions](#filter-definitions)
+  * [Etags and Product Cache](#etags-and-product-cache)
+  * [Configuration](#configuration)
+    * [Activated filter list](#activated-filter-list)
+    * [Cache for compressed replies](#cache-for-compressed-replies)
+    * [Cache for uncompressed replies](#cache-for-uncompressed-replies)
+    * [Filter definitions](#filter-definitions)
 
 #Introduction
 
@@ -28,7 +28,7 @@ the fronend there are different queues for fast and slow services. The
 frontend also caches the response using the Least Recently Used (LRU)
 policy in the product cache.
 
-## Etags and Product Cache 
+# Etags and Product Cache 
 
 
 The ETag or Entity Tag is a part of the HTTP protocol and it is one of
@@ -53,16 +53,16 @@ frontend retrieves the information from the cache using the buffer
 hash. If the ETag does not exist, the frontend requests the product
 from the backend.
 
-##Configuration
+#Configuration
 The frontend plugin configures memory limits and which IPs are allowed
 access to the services:
 
-###Activated filter list
+##Activated filter list
 <pre><code>
 filters = ["frontend","timeseries","autocomplete"];
 </code></pre>
 
-### Cache for compressed replies
+##Cache for compressed replies
 
 <pre><code>
 compressed_cache =
@@ -73,7 +73,7 @@ compressed_cache =
 };
 </code></pre>
 
-### Cache for uncompressed replies
+## Cache for uncompressed replies
 
 <pre><code>uncompressed_cache =
 {
@@ -83,7 +83,7 @@ compressed_cache =
 };
 </code></pre>
 
-###Filter definitions
+##Filter definitions
 <pre><code>
 frontend:
 {
