@@ -1,1 +1,96 @@
 #Introduction
+
+The frontend and the Sputnik form the outwardly visible part of Smartmet
+server clusters. The Sputnik engine distribute incoming frontend
+connections for execution at the backend and frontend acts as a cache
+for responses.
+
+The figure below shows the architecture of Smartmet server.
+![](images/smartmet_server_schematic_dia.png)
+
+The frontend provides HTTP 1.1 server interface that  supports chunked, gzip
+and no encoding data. It monitors the status of the backend
+services. The frontend forwards requests to the backend servers that have the 
+required services by considering the load on the backend servers. At
+the fronend there are different queues for fast and slow services. The
+frontend also caches the response using the Least Recently Used (LRU)
+policy in the product cache.
+
+## Etags and Product Cache 
+
+
+The ETag or Entity Tag is a part of the HTTP protocol and it is one of
+the mechanisms for web cache validation. ETags are optional entity in
+the HTTP header. In the Smartmet server setting, the Etags works as
+product hash and it consists of request url, product configuration and
+used data. If any of the above changes, the product is
+depreciated. ETags are mapped into buffer hash and data is stored
+based on the buffer hash.
+
+ETags and the product cache speeds up the information retrieval of a product.
+Now  we describe the interaction between the client,
+frontend and the backend when the client sends a request to the
+fontend for a product. 
+
+When the client requests for a product without a cache header, the
+frontend sends this request to the backend to get the product ETag. If the
+backend response is without ETag, the frontend delivers the response
+to the client. If the backend responds with the ETag, the frontend
+checks whether the Etag exists in the product cache and if it is, the
+frontend retrieves the information from the cache using the buffer
+hash. If the ETag does not exist, the frontend requests the product
+from the backend.
+
+##Configuration
+The frontend plugin configures memory limits and which IPs are allowed
+access to the services:
+
+
+###Activated filter list
+<pre>>code>filters = ["frontend","timeseries","autocomplete"];
+
+### Cache for compressed replies
+<pre>>code>compressed_cache =
+{
+ memory_bytes     = 53687091200L; # 50GB
+ filesystem_bytes = 107374182400L; # 100 GB                          
+ directory        = "/brainstorm/cache/frontend-compressed-cache";
+};
+</code></pre>
+
+### Cache for uncompressed replies
+<pre>>code>uncompressed_cache =
+{
+ memory_bytes = 53687091200L; # 50 GB
+ filesystem_bytes        = 107374182400L; # 100 GB
+ directory       = "/brainstorm/cache/frontend-uncompressed-cache";
+};
+</code></pre>
+
+###Filter definitions
+<pre>>code>
+frontend:
+{
+        handler         = "/admin";
+        ip_filters      = ["*.*.*.*"];
+};
+</code></pre>
+<pre>>code>
+timeseries:
+{
+        handler         = "/pointforecast";
+        ip_filters      = ["*.*.*.*"];
+};
+</code></pre>
+
+<pre>>code>
+autocomplete:
+{
+        handler         = "/autocomplete";
+        ip_filters      = ["*.*.*.*"];
+};
+</code></pre>
+
+
+
+
