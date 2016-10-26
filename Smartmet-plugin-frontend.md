@@ -18,7 +18,9 @@ connections for execution at the backend and frontend acts as a cache
 for responses.
 
 
-The figure below shows the architecture of Smartmet server.
+The figure below shows the architecture of the Smartmet server.
+
+<br>
 
 ![](images/smartmet_server_schematic_dia.png)
 
