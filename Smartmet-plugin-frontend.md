@@ -12,8 +12,10 @@ Table of Contents
 
 #Introduction
 
-The frontend and the Sputnik engine form the outwardly visible part of the
-Smartmet server clusters.
+The frontend and the Sputnik engine form the outwardly visible part of
+the Smartmet server clusters. The Sputnik engine distribute incoming
+frontend connections for execution at the backend and frontend acts as
+a cache for responses.
 
 
 The figure below shows the architecture of the Smartmet server. It
