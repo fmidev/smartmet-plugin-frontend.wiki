@@ -3,6 +3,7 @@ Table of Contents
 
   * [Introduction](#introduction)
   * [Etags and Product Cache](#etags-and-product-cache)
+  * [The frontend  plugin](#the-frontend--plugin)
   * [Configuration](#configuration)
     * [Activated filter list](#activated-filter-list)
     * [Cache for compressed replies](#cache-for-compressed-replies)
@@ -24,7 +25,7 @@ The frontend provides HTTP 1.1 server interface that  supports chunked, gzip
 and no encoding data. It monitors the status of the backend
 services. The frontend forwards requests to the backend servers that have the 
 required services by considering the load on the backend servers. At
-the fronend there are different queues for fast and slow services. The
+the frontend there are different queues for fast and slow services. The
 frontend also caches the response using the Least Recently Used (LRU)
 policy in the product cache.
 
@@ -37,21 +38,33 @@ the HTTP header. In the Smartmet server setting, the Etags works as
 product hash and it consists of request url, product configuration and
 used data. If any of the above changes, the product is
 depreciated. ETags are mapped into buffer hash and data is stored
-based on the buffer hash.
+based on the buffer hash. ETags and the product cache speeds up the
+information retrieval of a product.
 
-ETags and the product cache speeds up the information retrieval of a product.
-Now  we describe the interaction between the client,
-frontend and the backend when the client sends a request to the
-fontend for a product. 
+# The frontend  plugin
+
+The frontend plugin interacts with the client and the backend when the
+client sends a request to the frontend for a product.
 
 When the client requests for a product without a cache header, the
-frontend sends this request to the backend to get the product ETag. If the
-backend response is without ETag, the frontend delivers the response
-to the client. If the backend responds with the ETag, the frontend
-checks whether the Etag exists in the product cache and if it is, the
-frontend retrieves the information from the cache using the buffer
-hash. If the ETag does not exist, the frontend requests the product
-from the backend.
+frontend plugin sends this request to the backend to get the product
+ETag. If the backend response is without ETag, the frontend  plugin delivers
+the response to the client. If the backend responds with the ETag, the
+frontend plugin checks whether the Etag exists in the product cache and if it
+is, the frontend plugin  retrieves the information from the cache using the
+buffer hash. If the ETag does not exist, the frontend plugin  requests the
+product from the backend.
+
+If the client requests for a product with "if-modified-since" or
+ "if-none-match" in the header, the frontend plugin requests to the
+ backend for the product with the specific header to get the ETag. If
+ the backend responds the content without ETag, the plugin does not
+ support cache and the response is delivered to the client. If the
+ backend responds with ETag, the frontend plugin checks whether the
+ ETag exists in the cache. If yes, the plugin response is 304, i.e.,
+ "Not Modified". If the ETag does not exist in the cache the plugin
+ requests for the product from the backend.
+
 
 #Configuration
 The frontend plugin configures memory limits and which IPs are allowed
