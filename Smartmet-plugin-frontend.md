@@ -12,25 +12,31 @@ Table of Contents
 
 #Introduction
 
-The frontend and the Sputnik form the outwardly visible part of the Smartmet
-server clusters. The Sputnik engine distribute incoming frontend
-connections for execution at the backend and frontend acts as a cache
-for responses.
+The frontend and the Sputnik engine form the outwardly visible part of the
+Smartmet server clusters.
 
 
-The figure below shows the architecture of the Smartmet server.
+The figure below shows the architecture of the Smartmet server. It
+consists of frontend and backend servers, load balancer, and database.
+
+
 
 <br>
 
 ![](images/smartmet_server_schematic_dia.png)
 
-The frontend provides HTTP 1.1 server interface that  supports chunked, gzip
-and no encoding data. It monitors the status of the backend
-services. The frontend forwards requests to the backend servers that have the 
-required services by considering the load on the backend servers. At
-the frontend there are different queues for fast and slow services. The
-frontend also caches the response using the Least Recently Used (LRU)
-policy in the product cache.
+The frontend provides HTTP 1.1 server interface that supports chunked,
+gzip and no encoding data. It monitors the status of the backend
+services. The frontend forwards requests to the backend servers that
+have the required services by considering the load on the backend
+servers. At the frontend there are different queues for fast and slow
+services. The frontend also caches the responses from the backend and
+this speeds up the retrieval of products that are requested
+frequently. The frontend caches the response using the Least Recently
+Used (LRU) policy in the product cache.
+
+Both the frontend and backend use the Sputnik engine, whose
+configuration depends on whether it is on the frontend or backend.
 
 # Etags and Product Cache 
 
