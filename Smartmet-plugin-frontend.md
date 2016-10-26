@@ -36,7 +36,7 @@ policy in the product cache.
 The ETag or Entity Tag is a part of the HTTP protocol and it is one of
 the mechanisms for web cache validation. ETags are optional entity in
 the HTTP header. In the Smartmet server setting, the Etags works as
-product hash and it consists of the requested URL , product configuration and
+product hash and it consists of the requested URL, product configuration and
 used data. If any of the above changes, the product is
 depreciated. ETags are mapped into buffer hash and data is stored
 based on the buffer hash. ETags and the product cache speeds up the
