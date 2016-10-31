@@ -53,6 +53,9 @@ depreciated. ETags are mapped into buffer hash and data is stored
 based on the buffer hash. ETags and the product cache speeds up the
 information retrieval of a product.
 
+Following figures describes cache functionality when 1) request is
+done with cache header and 2) request is done without cache header.
+
 # The frontend  plugin
 
 The frontend plugin interacts with the client and the backend when the
