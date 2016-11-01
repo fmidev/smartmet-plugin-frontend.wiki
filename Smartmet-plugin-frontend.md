@@ -39,8 +39,6 @@ this speeds up the retrieval of products that are requested
 frequently. The frontend caches the response using the Least Recently
 Used (LRU) policy in the product cache.
 
-![](images/bs_cache.png)
-![](images/bs_cache_2.png)
 
 # Etags and Product Cache 
 
