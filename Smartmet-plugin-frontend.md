@@ -54,13 +54,13 @@ depreciated. ETags are mapped into buffer hash and data is stored
 based on the buffer hash. ETags and the product cache speeds up the
 information retrieval of a product.
 
-Following figures describes cache functionality when 1) request is
-done with cache header and 2) request is done without cache header.
 
 # The frontend  plugin
 
 The frontend plugin interacts with the client and the backend when the
 client sends a request to the frontend for a product.
+
+
 
 When the client requests for a product without a cache header, the
 frontend plugin sends this request to the backend to get the product
@@ -71,6 +71,14 @@ is, the frontend plugin  retrieves the information from the cache using the
 buffer hash. If the ETag does not exist, the frontend plugin  requests the
 product from the backend.
 
+The figure below  describes the  cache functionality when the  request is
+done without cache header.
+
+
+![](images/bs_cache.png)
+
+
+
 If the client requests for a product with "if-modified-since" or
  "if-none-match" in the header, the frontend plugin requests to the
  backend for the product with the specific header to get the ETag. If
@@ -80,6 +88,11 @@ If the client requests for a product with "if-modified-since" or
  ETag exists in the cache. If yes, the plugin response is 304, i.e.,
  "Not Modified". If the ETag does not exist in the cache the plugin
  requests for the product from the backend.
+
+The figure below  describes the  cache functionality when request is done with the  cache header.
+
+
+![](images/bs_cache_2.png)
 
 
 #Configuration
