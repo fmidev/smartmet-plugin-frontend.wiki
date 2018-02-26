@@ -10,7 +10,7 @@ Table of Contents
     * [Cache for uncompressed replies](#cache-for-uncompressed-replies)
     * [Filter definitions](#filter-definitions)
 
-#Introduction
+# Introduction
 
 The frontend and the Sputnik engine form the outwardly visible part of
 the Smartmet server clusters. The Sputnik engine distribute incoming
